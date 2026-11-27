@@ -57,7 +57,8 @@ if (!class_exists('display_remote_posts_block_class')) {
                 'display-remote-posts-block',
                 plugins_url( 'build/index.js', __FILE__ ),
                 $asset_file['dependencies'],
-                $asset_file['version']
+                $asset_file['version'],
+                true
             );
  
             register_block_type( 'display-remote-posts-block/display-remote-posts', array(
