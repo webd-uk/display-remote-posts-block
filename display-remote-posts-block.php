@@ -350,12 +350,12 @@ if (!class_exists('display_remote_posts_block_class')) {
     			return new WP_Error(
 				    'remote_error',
 				    __('It looks like the WordPress site URL is incorrectly configured. Please check it in the block settings.', 'display-remote-posts-block'),
-				    $blog_posts->error
+				    $blog_info->error
 			    );
 
     		}
 
-            if (!isset($blog_info->ID) && !isset($blog_info->name)) {
+            if (!isset($blog_info->ID, $blog_info->name)) {
 
     			return new WP_Error(
 				    'no_data',
@@ -368,7 +368,8 @@ if (!class_exists('display_remote_posts_block_class')) {
             $blog_info->ID = absint($blog_info->ID);
             $blog_info->name = sanitize_text_field((string) $blog_info->name);
 
-            $blog_posts = $this->remote_get_data('https://public-api.wordpress.com/rest/v1.1/sites/' . absint($blog_info->ID) . '/posts/?fields=id,title,date,excerpt,URL,featured_image,content&number=10');
+            // Cache enough posts for the editor's maximum count (30) and offset (9).
+            $blog_posts = $this->remote_get_data('https://public-api.wordpress.com/rest/v1.1/sites/' . absint($blog_info->ID) . '/posts/?fields=id,title,date,excerpt,URL,featured_image,content&number=39');
 
             if (is_wp_error($blog_posts)) { return $blog_posts; }
 
@@ -414,15 +415,16 @@ if (!class_exists('display_remote_posts_block_class')) {
                 unset($blog_info->posts[$key]->date);
                 $blog_info->posts[$key]->URL = (isset($single_post->URL) && sanitize_url($single_post->URL)) ? sanitize_url($single_post->URL) : false;
 
-                if (!(isset($single_post->excerpt) && $single_post->excerpt)) { $blog_info->posts[$key]->excerpt = false; }
+                $excerpt = isset($single_post->excerpt) ? trim(wp_strip_all_tags($single_post->excerpt)) : '';
+                $ellipsis_position = strpos($excerpt, '&hellip;');
 
-                $blog_info->posts[$key]->excerpt = wp_strip_all_tags($blog_info->posts[$key]->excerpt);
+                if (false !== $ellipsis_position && false === strpos($excerpt, ' [&hellip;]')) {
 
-                if (strpos($blog_info->posts[$key]->excerpt, ' [&hellip;]') === false) {
-
-                    $blog_info->posts[$key]->excerpt = trim(substr($blog_info->posts[$key]->excerpt, 0, strpos(wp_strip_all_tags($blog_info->posts[$key]->excerpt), '&hellip;'))) . ' [&hellip;]';
+                    $excerpt = rtrim(substr($excerpt, 0, $ellipsis_position)) . ' [&hellip;]';
 
                 }
+
+                $blog_info->posts[$key]->excerpt = $excerpt;
 
                 $blog_info->posts[$key]->srcset = false;
 
