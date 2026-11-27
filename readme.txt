@@ -89,4 +89,4 @@ Easily use this plugin to add posts from another blog to your website ...
 == Upgrade Notice ==
 
 = 1.1.5 =
-* Fixes WordPress.com post counts, excerpts, and error reporting, and updates admin notices.
+* Fixes WordPress.com post counts, excerpts, and error reporting.
