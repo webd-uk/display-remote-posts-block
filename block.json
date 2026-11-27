@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "display-remote-posts-block/display-remote-posts",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "title": "Display Remote Posts",
     "category": "embed",
     "parent": [ "core/group" ],

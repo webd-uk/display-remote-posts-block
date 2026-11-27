@@ -3,9 +3,9 @@ Contributors: domainsupport
 Donate link: https://webd.uk/product/support-us/
 Tags: blogger, blog, jetpack, rss, block
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 5.6.3
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,10 @@ Easily use this plugin to add posts from another blog to your website ...
 3) Find the block in the Gutenberg editor when editing a page or post.
 
 == Changelog ==
+
+= 1.1.5 =
+* Fetch up to 39 posts from WordPress.com so the block can show 30 posts after skipping up to 9.
+* Preserve WordPress.com excerpts without an ellipsis marker and fix error reporting when site details cannot be retrieved.
 
 = 1.1.4 =
 * Fixed minor bug when retrieving remote content
@@ -84,5 +88,5 @@ Easily use this plugin to add posts from another blog to your website ...
 
 == Upgrade Notice ==
 
-= 1.1.4 =
-* Fixed minor bug when retrieving remote content
+= 1.1.5 =
+* Fixes WordPress.com post counts, excerpts, and error reporting, and updates admin notices.

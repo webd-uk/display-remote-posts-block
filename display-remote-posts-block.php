@@ -3,7 +3,7 @@
  * Plugin Name: Display Remote Posts Block
  * Description: Block to display recent posts from a WordPress or Blogger blog
  * Author: Webd Ltd
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author URI: https://webd.uk
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ if (!class_exists('display_remote_posts_block_class')) {
 
 	class display_remote_posts_block_class {
 
-        const VERSION = '1.1.4';
+        const VERSION = '1.1.5';
 
         function __construct() {
 
