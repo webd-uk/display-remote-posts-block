@@ -10,19 +10,15 @@
  * Text Domain: display-remote-posts-block
 */
 
-
-
 if (!defined('ABSPATH')) {
     exit('This isn\'t the page you\'re looking for. Move along, move along.');
 }
-
-
 
 if (!class_exists('display_remote_posts_block_class')) {
 
 	class display_remote_posts_block_class {
 
-        public static $version = '1.1.4';
+        const VERSION = '1.1.4';
 
         function __construct() {
 
@@ -800,8 +796,6 @@ if (!class_exists('display_remote_posts_block_class')) {
 
     }
 
-    $display_remote_posts_block_object= new display_remote_posts_block_class();
+    new display_remote_posts_block_class();
 
 }
-
-?>
